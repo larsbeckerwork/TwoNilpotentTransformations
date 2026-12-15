@@ -1,0 +1,14 @@
+cff-version: 1.2.0
+message: "If you use this Lean library, please cite the software."
+title: "Pointwise convergence of double ergodic averages for nilpotent actions"
+type: software
+authors:
+  - family-names: Becker
+    given-names: Lars
+license: Apache-2.0
+version: "1.0.0"
+keywords:
+  - nilpotent actions
+  - pointwise ergodic theorems
+  - harmonic analysis
+  - Lean 4

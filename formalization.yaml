@@ -1,0 +1,103 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: Pointwise convergence of double ergodic averages for nilpotent actions
+  description: >-
+    For two invertible probability preserving transformations generating a
+    nilpotent group of class at most d, the averages of F(T^n x) G(S^n x)
+    converge almost everywhere for F in L^p and G in L^q with p, q at least
+    one and 1/p + 1/q at most one. The same conclusion holds for two jointly
+    measurable flows whose ranges together generate such a group. When
+    both inputs are bounded by one, the probability of J ordered jumps
+    larger than delta is at most C(d, delta) log(2 + J) / sqrt(J) in
+    either time domain.
+  authors: ["Lars Becker"]
+  responsible_maintainers: ["Lars Becker"]
+  license: Apache-2.0
+
+classification:
+  arxiv: ["math.DS", "math.CA"]
+  msc2020: ["37A30", "42B25"]
+
+sources:
+  - title: Pointwise convergence of double ergodic averages for nilpotent actions
+    type: unpublished manuscript
+    id: "sha256:d1b7048fc1178b2d27c7107c8bc868b9b355171bd26a5761f6ffc194ad09f639"
+    location: "Theorems 1 and 2, with Proposition 3 as the testing estimate"
+    relationship: formalizes
+    note: >-
+      The identifier is the SHA-256 digest of nilpotent_actions.tex. The
+      source copy has no byline. The repository contains the Lean development.
+    license: unknown
+
+related_formalizations:
+  - id: "https://github.com/roos-j/lean-twocommuting"
+    relationship: independent
+    note: >-
+      The manuscript cites this earlier formalization of the discrete
+      commuting case. The present library builds directly on Mathlib.
+
+status:
+  scope: >-
+    The four declarations in Solution.lean give the discrete and continuous
+    jump bounds and almost everywhere limits. The library also proves the
+    fixed and varying testing estimates, specializations to virtually
+    nilpotent actions and the examples on polynomial lifts. The results
+    concern two linear orbits. The general polynomial conjecture lies
+    outside the scope of this development.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+
+automation:
+  methods:
+    - method: agent
+      framework: OpenAI Codex
+      models: ["GPT-6"]
+      tool_setup: >-
+        Codex wrote the Lean statements and proofs from the manuscript,
+        revised proofs using Lean diagnostics, and prepared the repository
+        and documentation.
+  notes: >-
+    Lars Becker supplied the manuscript and directed the project.
+    AI assistance was substantial throughout the development.
+
+fidelity:
+  divergences: >-
+    No known changes to the conclusions of Theorems 1 and 2. The action laws
+    are pointwise equalities of permutations and the inputs may be specified
+    almost everywhere. The proof uses integral Lyndon coordinates and a
+    dyadic sequence of list accuracies. The proof guide describes these
+    choices and the normalization of the testing estimates.
+
+review:
+  status: agent-reviewed
+  notes: >-
+    The definitions and hypotheses were compared with the manuscript using
+    AI assistance. Lean checks the proof terms. No independent human review
+    of the correspondence to the manuscript is claimed. Challenge.lean
+    contains four deliberate statement placeholders excluded from the proof
+    counts.
+
+alignment:
+  namespace: NilpotentActions
+  statements:
+    - source: "Theorem 1, discrete jump estimate"
+      lean: NilpotentActions.discrete_jump_bound
+      module: Solution
+      status: proved
+    - source: "Theorem 1, discrete convergence"
+      lean: NilpotentActions.discrete_convergence
+      module: Solution
+      status: proved
+    - source: "Theorem 2, continuous jump estimate"
+      lean: NilpotentActions.continuous_jump_bound
+      module: Solution
+      status: proved
+    - source: "Theorem 2, continuous convergence"
+      lean: NilpotentActions.continuous_convergence
+      module: Solution
+      status: proved
+
+acknowledgements: "Lean and Mathlib contributors"

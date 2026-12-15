@@ -1,0 +1,60 @@
+name: Lean
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 300
+    env:
+      LEAN_NUM_THREADS: "3"
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+
+      - name: Check source layout
+        run: |
+          python3 - <<'PY'
+          import pathlib, subprocess
+          files = subprocess.check_output(["git", "ls-files", "-z", "*.lean"]).decode()
+          for filename in filter(None, files.split("\0")):
+              path = pathlib.Path(filename)
+              assert not path.is_symlink(), filename
+              lines = path.read_text(encoding="utf-8").splitlines()
+              assert lines[0].strip() == "module", filename
+              assert len(lines) <= 10000, filename
+              if filename == "Challenge.lean":
+                  assert len(lines) <= 1000 and path.stat().st_size <= 102400
+          PY
+
+      - uses: leanprover/lean-action@38fbc41a8c28c4cbaec22d7f7de508ec2e7c0dd9
+        with:
+          auto-config: false
+          use-mathlib-cache: true
+          build: false
+
+      - name: Build proofs and independent statements
+        run: lake build Nilpotent Solution Challenge
+
+      - name: Check axiom dependencies and replay proofs
+        run: |
+          lake env lean scripts/CheckAxioms.lean
+          lake env lean --run scripts/Replay.lean Solution
+
+      - name: Compare the four statements and check proof exports
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y bubblewrap
+          config="$RUNNER_TEMP/comparator.json"
+          jq --arg bin "$(lean --print-prefix)/bin" \
+            '.external_kernels = {nanoda: [($bin + "/nanoda_bin")], "con-ron": [($bin + "/con-ron")]}' \
+            comparator.json > "$config"
+          lake comparator --config "$config"
