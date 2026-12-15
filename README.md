@@ -39,12 +39,12 @@ The constant depends only on $d$ and $\delta$.
 
 | Result | Theorem in the library | Theorem in `Solution.lean` |
 |---|---|---|
-| Theorem 1, discrete jump bound | [`discreteJumps`](Nilpotent/Main.lean#L37) | [`discrete_jump_bound`](Solution.lean#L23) |
-| Theorem 1, discrete convergence | [`discreteLimit`](Nilpotent/Main.lean#L40) | [`discrete_convergence`](Solution.lean#L31) |
-| Theorem 2, continuous jump bound | [`continuousJumps`](Nilpotent/Main.lean#L43) | [`continuous_jump_bound`](Solution.lean#L39) |
-| Theorem 2, continuous convergence | [`continuousLimit`](Nilpotent/Main.lean#L46) | [`continuous_convergence`](Solution.lean#L47) |
+| Discrete jump bound | [`discreteJumps`](Nilpotent/Main.lean#L37) | [`discrete_jump_bound`](Solution.lean#L23) |
+| Discrete convergence | [`discreteLimit`](Nilpotent/Main.lean#L40) | [`discrete_convergence`](Solution.lean#L31) |
+| Continuous jump bound | [`continuousJumps`](Nilpotent/Main.lean#L43) | [`continuous_jump_bound`](Solution.lean#L39) |
+| Continuous convergence | [`continuousLimit`](Nilpotent/Main.lean#L46) | [`continuous_convergence`](Solution.lean#L47) |
 
-The [proof guide](docs/ProofGuide.md) links each numbered result to its Lean declarations. The central estimate is [Proposition 3](Nilpotent/Testing/AbsoluteConvergence.lean). For moving tests it gives a single exceptional set chosen before the tests and the three grid origins. This order of quantifiers allows the proof to average over origins after selecting jumps.
+The central estimate is the testing theorem [`GradedModel.testingSeries`](Nilpotent/Testing/AbsoluteConvergence.lean#L105). For moving tests it gives a single exceptional set chosen before the tests and the three grid origins. This order of quantifiers allows the proof to average over origins after selecting jumps.
 
 ## Build
 
@@ -71,8 +71,8 @@ lake build Challenge Solution
 lake comparator --config comparator.json
 ```
 
-## Source and license
+## Metadata and license
 
-The mathematical source is the manuscript *Pointwise convergence of double ergodic averages for nilpotent actions*. [Project metadata](formalization.yaml) records the source version, authorship, use of AI and review status.
+[Project metadata](formalization.yaml) records authorship, use of AI and review status.
 
 [Apache License 2.0](LICENSE).

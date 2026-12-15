@@ -9,7 +9,7 @@ public import Nilpotent.Averages.DyadicSigns
 @[expose] public section
 
 section
-/-! Ordered subsequences of jump witnesses. See §1. -/
+/-! Ordered subsequences of jump witnesses. -/
 namespace NilpotentActions
 
 variable {ι : Type*} [LinearOrder ι] [Zero ι] {a : ι → ℂ} {δ : ℝ} {J K : ℕ}

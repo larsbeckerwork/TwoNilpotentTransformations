@@ -3124,7 +3124,7 @@ theorem root_packing (n : ℕ) (R : Finset (M.Point ℤ)) :
   rw [he]
   exact_mod_cast h
 
-/-- Lemma 12. Include the retained roots even if the first report is empty.
+/-- The list approximation. Include the retained roots even if the first report is empty.
 One may add any prescribed finite family of roots at the same depth. -/
 theorem listResult_with_roots [M.BracketLaws] :
     ∃ D ≥ (1:ℝ), ∃ C ≥ (1:ℝ), ∃ E ≥ (0:ℝ),

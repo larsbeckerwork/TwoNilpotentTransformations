@@ -5,8 +5,8 @@ public import Mathlib
 /-!
 # Pointwise convergence of double ergodic averages for nilpotent actions
 
-Theorems 1 and 2 of *Pointwise convergence of double ergodic averages for
-nilpotent actions* concern two orbits starting at the same point. For a
+The four theorems below concern double averages along two orbits, in
+discrete or real time, starting at the same point. For a
 nilpotent action the averages converge almost everywhere in the full
 Hölder range. For inputs bounded by one, the probability of at least
 `J` jumps of size greater than `δ` is at most `C log(2 + J) / √J`.
@@ -80,7 +80,7 @@ as the averaging parameter tends to infinity. -/
 def ConvergesAE {ι : Type*} [Preorder ι] (μ : Measure Ω) (a : Ω → ι → ℂ) : Prop :=
   ∀ᵐ x ∂μ, ∃ z : ℂ, Tendsto (a x) atTop (nhds z)
 
-/-- Theorem 1. The discrete jump bound is uniform in the system and inputs. -/
+/-- The discrete jump bound is uniform in the system and inputs. -/
 theorem discrete_jump_bound :
   ∀ (d : ℕ) (δ : ℝ), 0 < δ → ∃ C : ℝ, 0 < C ∧
     ∀ (X : Type u) [MeasurableSpace X] (μ : Measure X) [IsProbabilityMeasure μ]
@@ -88,7 +88,7 @@ theorem discrete_jump_bound :
       ∀ F G : X → ℂ, UnitInput μ F → UnitInput μ G → JumpBound μ (disc U V F G) C δ := by
   sorry
 
-/-- Theorem 1. The integer averages converge almost everywhere. -/
+/-- The integer averages converge almost everywhere. -/
 theorem discrete_convergence :
   ∀ (d : ℕ) (X : Type u) [MeasurableSpace X] (μ : Measure X) [IsProbabilityMeasure μ]
     (U V : Equiv.Perm X), Preserves μ U → Preserves μ V → ClassLE d {U,V} →
@@ -96,7 +96,7 @@ theorem discrete_convergence :
     ConvergesAE μ (disc U V F G) := by
   sorry
 
-/-- Theorem 2. The real-time jump bound is uniform in the system and inputs. -/
+/-- The real-time jump bound is uniform in the system and inputs. -/
 theorem continuous_jump_bound :
   ∀ (d : ℕ) (δ : ℝ), 0 < δ → ∃ C : ℝ, 0 < C ∧
     ∀ (X : Type u) [MeasurableSpace X] (μ : Measure X) [IsProbabilityMeasure μ]
@@ -104,7 +104,7 @@ theorem continuous_jump_bound :
       ∀ F G : X → ℂ, UnitInput μ F → UnitInput μ G → JumpBound μ (cont T S F G) C δ := by
   sorry
 
-/-- Theorem 2. The averages converge almost everywhere over all positive real times. -/
+/-- The real-time averages converge almost everywhere over all positive real times. -/
 theorem continuous_convergence :
   ∀ (d : ℕ) (X : Type u) [MeasurableSpace X] (μ : Measure X) [IsProbabilityMeasure μ]
     (T S : Flow μ), ClassLE d (Set.range T.act ∪ Set.range S.act) →

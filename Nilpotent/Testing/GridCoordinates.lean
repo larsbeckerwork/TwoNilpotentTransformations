@@ -1821,7 +1821,7 @@ variable {d B J t : ℕ} (M : GradedModel.{0} d) [M.ProductLaws] [M.AxisLaws]
 local instance gridFrequencyIndex : Fintype M.Index := M.finiteIndex
 attribute [local instance high] rowDecidableEq
 
-/-- Lemma 29 for physical coordinates, on either vertex. The modulus
+/-- Grid counts for physical coordinates, on either vertex. The modulus
 may be any positive h with hJ ≤ t. -/
 theorem physicalGridCounts (hB : 0 < B) (hJ : 0 < J) (ht : 0 < t) (hd : J ∣ t)
     (first : Bool) (a : Origins) (ξ : M.CutoffVertical) :

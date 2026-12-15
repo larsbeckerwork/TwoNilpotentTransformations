@@ -191,7 +191,7 @@ section Group
 
 variable {G : Type*} [Group G]
 
-/-- The lower central series with the indexing in the manuscript, starting at `γ₁ = G`. -/
+/-- The lower central series indexed from one, starting at `γ₁ = G`. -/
 abbrev centralDepth (G : Type*) [Group G] (i : ℕ) : Subgroup G :=
   (⊤ : Subgroup G).lowerCentralSeries (i-1)
 

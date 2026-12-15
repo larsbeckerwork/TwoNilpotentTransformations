@@ -754,7 +754,7 @@ theorem horizontalRealRegular
   simpa only [Real.coe_toNNReal _ hQ₀] using hk
 
 
-/-- Lemma 18 for real cutoffs. Only the set of retained orders uses the floor.
+/-- The horizontal estimate for real cutoffs. Only the set of retained orders uses the floor.
 The mollifier in the two sampled profiles has scales Q and 2Q. -/
 theorem horizontalSingle_real
     (ψ : ℝ → ℝ) (hψd : ContDiff ℝ ∞ ψ) (hψ : ∀ x, 0 ≤ ψ x) (h0 : ψ 0 = 1)
@@ -968,7 +968,7 @@ namespace NilpotentActions.GradedModel
 
 variable {d : ℕ} (M : GradedModel d) [M.ProductLaws]
 
-/-- The local limit estimates of Lemma 10 for the entire class of weights.
+/-- The local limit estimates for the entire class of weights.
 The Fourier majorant is retained to justify differentiation in parameters. -/
 structure LocalWordEstimates {n : ℕ} (letters : List (SignedLetter n))
     (m k : ℕ) (A B W C : ℝ) : Prop where
@@ -994,7 +994,7 @@ structure LocalWordEstimates {n : ℕ} (letters : List (SignedLetter n))
 variable [M.AxisLaws] [M.BracketLaws]
 
 set_option maxHeartbeats 2200000 in
-/-- Lemma 10. Both the length threshold and the required number of spatial
+/-- The local limit. Both the length threshold and the required number of spatial
 derivatives precede the word. The constant precedes the weight, the endpoint,
 the real cutoff and the real scale. -/
 theorem wordLocalLimit_uniform {A : ℝ} (hA : 2 ≤ A) (k : ℕ) :
@@ -1373,7 +1373,7 @@ theorem LocalWordEstimates.mixed (h : M.LocalWordEstimates letters m k A B W C) 
   rw [he]
   exact ⟨rfl,h.error hz hQ ht g⟩
 
-/-- Lemma 10, including uniform parameter differentiation. There are no
+/-- The local limit, including uniform parameter differentiation. There are no
 differentiability hypotheses on the mass, the density or the error. -/
 theorem wordLocalLimit_full (M : GradedModel d) [M.ProductLaws] [M.AxisLaws] [M.BracketLaws]
     {A : ℝ} (hA : 2 ≤ A) (k : ℕ) :
@@ -1838,7 +1838,7 @@ theorem weightedEstimates_of_lattice {m : ℕ} {B W U C D : ℝ}
     exact hr.trans (mul_le_mul_of_nonneg_left
       (Real.rpow_le_rpow (by positivity) hZ (by positivity)) hD)
 
-/-- Lemma 11. A single even exponent works for all horizontal diameters,
+/-- The weighted incidence estimate. A single even exponent works for all horizontal diameters,
 edge and vertex mass bounds, positive scales, real right translates and
 complex edge weights. The vertex bound U controls the product of the two
 normalized cardinalities. -/

@@ -3,7 +3,7 @@ module
 public import Nilpotent.Testing.FineScales
 
 /-!
-# Lemma 34 for two adjacent test approximations
+# The incidence estimate for two adjacent test approximations
 
 The two lists have accuracies θ and θ′ with θ ≤ θ′ ≤ 2θ. The singular value
 threshold σ is independent of these accuracies. The exponent in the saving
@@ -451,7 +451,7 @@ local instance concreteBandIndex : Fintype M.Index := M.finiteIndex
 attribute [local instance high] rowDecidableEq
 set_option maxHeartbeats 1000000
 
-/-- Lemma 34. Integrate the absolute trace on the physical windows. The
+/-- The incidence estimate. Integrate the absolute trace on the physical windows. The
 matrix threshold is independent of the two list accuracies. -/
 def IncidenceBandEstimate (L ℓ C₀ : ℕ) (A P E p ε₀ : ℝ) : Prop :=
   ∃ B : ℕ, M.IsIncidenceRadius B ∧ ∃ D₀ : ℕ, 1 ≤ D₀ ∧

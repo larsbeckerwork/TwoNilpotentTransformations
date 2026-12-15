@@ -2053,7 +2053,7 @@ theorem packedMassConstant_pos (A c : ℝ) {α : ℝ} (hα : α < 1) :
 
 variable [M.ProductLaws] [M.AxisLaws]
 
-/-- Lemma 6 of the manuscript. The constant depends only on the graded model,
+/-- The packed mass bound. The constant depends only on the graded model,
 the chart radius and enlargement volume constants, and the exponent. -/
 theorem packedMass (side : ProductTileSide) {D L K : ℕ} (hL : 2 ≤ L)
     (hD : scale L K 0 ≤ D) (F : M.EntryKernel) (hF : M.entrySupported (M.matrixBox D) F)

@@ -8,7 +8,7 @@ public import Nilpotent.Maximal.SampledConvolution
 
 @[expose] public section
 
-/-! Finite variation in the manuscript.
+/-! Finite variation.
 The increasing enumeration of a subset is specified by its consecutive pairs.
 The coefficient space may be any normed additive commutative group. -/
 

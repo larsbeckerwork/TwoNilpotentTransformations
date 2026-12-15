@@ -3,7 +3,7 @@ module
 public import Nilpotent.Main
 
 /-!
-# Proposition 3 for the full series of triples
+# The testing estimate for the full series of triples
 
 The finite estimates use integer box radii and offsets. Rounding these bounds
 up preserves the allowed tests. A uniform bound on finite sums of the
@@ -100,7 +100,7 @@ theorem form_eq_of_realBox {D : ℝ} (hD : 0 ≤ D) {R : ℕ} (hR : D ≤ (R : �
   exact (form_eq_wideForm_of_inBox (H := H) (S := S) (t := t) (a := a)
     (M.inBox_of_real hD hp) hs).trans (form_eq_wideForm M.geometry R t a P H S).symm
 
-/-- Proposition 3 with real radii and the full series of allowed triples.
+/-- The testing estimate with real radii and the full series of allowed triples.
 The exceptional set is chosen before the varying tests and the grid origins. -/
 theorem testingSeries [M.AxisLaws] [M.BracketLaws] (hd : 2 ≤ d) :
     ∃ n₀ ≥ d, ∀ n ≥ n₀, ∀ C₀ ≥ (1 : ℝ), ∃ C > (0 : ℝ),

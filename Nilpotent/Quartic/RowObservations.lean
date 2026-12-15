@@ -409,7 +409,7 @@ theorem gauge_conjugate (A : ℝ) :
     exact hb.trans (mul_le_mul_of_nonneg_left
       (le_add_of_nonneg_right (Real.rpow_nonneg h₀ _)) hC₀)
 
-/-- The three estimates used for the observation densities in Section 13.
+/-- The three estimates used for the observation densities.
 Only the conjugation constant requires a bound on the conjugating element. -/
 theorem smoothGaugeBounds (A : ℝ) :
     ∃ C : ℝ, 1 ≤ C ∧

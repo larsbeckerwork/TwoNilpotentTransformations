@@ -1142,7 +1142,7 @@ theorem horizontalRegular
   simpa only [NNReal.coe_natCast] using hk
 
 set_option maxHeartbeats 2400000 in
-/-- Lemma hi:single. Both normal words are chosen before the common exponent c
+/-- The single-scale horizontal estimate. Both normal words are chosen before the common exponent c
 and scale threshold C. The support and regularity bounds hold for every Q ≥ 1. -/
 theorem horizontalSingle
     (ψ : ℝ → ℝ) (hψd : ContDiff ℝ ∞ ψ) (hψ : ∀ x, 0 ≤ ψ x) (h0 : ψ 0 = 1)

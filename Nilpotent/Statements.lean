@@ -8,7 +8,7 @@ public import Mathlib
 
 @[expose] public section
 
-/-! The first two theorems concern the jump count and pointwise convergence. The testing inequality uses the same grid origins at all scales. -/
+/-! The main theorems concern the jump count and pointwise convergence. The testing inequality uses the same grid origins at all scales. -/
 noncomputable section
 open MeasureTheory Filter
 open scoped ENNReal
@@ -134,7 +134,7 @@ open scoped Classical in
 def mask (E : Finset (ℤ × ℤ × ν)) (H : Kernel ν) : Kernel ν :=
   fun x y u => if (x,y,u) ∈ E then 0 else H x y u
 
-/-- Proposition 3 at a chosen ratio. Natural C₀ and D suffice by rounding upwards. -/
+/-- The testing estimate at a chosen ratio. Natural C₀ and D suffice by rounding upwards. -/
 def TestingAt (A : Geometry ν) (L : ℕ) : Prop :=
   ∀ C₀ : ℕ, 1 ≤ C₀ → ∃ C : ℝ, 0 < C ∧
     ∀ D kmax : ℕ, 1 ≤ D → scale L kmax 0 ≤ D →

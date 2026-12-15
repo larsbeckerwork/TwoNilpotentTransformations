@@ -597,7 +597,7 @@ theorem gram_sum {C : ℝ} (hC : 0 ≤ C) (R Q J : ℕ) (S : Finset ℕ) (t : �
   exact ⟨gramError_weighted hC h (fun k hk => (G k).mass_le hB (ht k hk) hb (hG k hk)),
     gramError_weighted hC h (fun k hk => (P k).mass_le (ht k hk) hA hD (hP k hk))⟩
 
-/-- The geometric scales of the manuscript satisfy the separation
+/-- The geometric scales satisfy the separation
 hypothesis for every subset of the admissible levels. -/
 theorem gram_sum_scale {C : ℝ} (hC : 0 ≤ C) (R Q J : ℕ) (S : Finset ℕ)
     {L N : ℕ} (hL : 2 ≤ L) (hn : ∀ k ∈ S, k ≤ N)

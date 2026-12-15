@@ -8,7 +8,7 @@ public import Nilpotent.Testing.ThreeBands
 
 This module states the chart hypothesis used to deduce the testing theorem.
 It also gives the passage to powers, affine iterates and virtually nilpotent
-actions, and treats the lift obstruction and the circle example in Section 19.
+actions, and treats the lift obstruction and the circle example.
 The hypothesis is discharged in `Nilpotent.Main`.
 -/
 
@@ -27,7 +27,7 @@ def ChartEstimate : Prop :=
 
 namespace ChartEstimate
 
-/-- Proposition 3. The threshold for the dyadic exponent is chosen before
+/-- The testing estimate. The threshold for the dyadic exponent is chosen before
 the offset bound, the number of levels and the test functions. -/
 theorem testing (h : ChartEstimate) {d : ℕ} (M : GradedModel.{0} d)
     [M.ProductLaws] [M.AxisLaws] [M.BracketLaws] (hd : 2 ≤ d) : Testing M.geometry := by
@@ -36,7 +36,7 @@ theorem testing (h : ChartEstimate) {d : ℕ} (M : GradedModel.{0} d)
   obtain ⟨hr,_,_,hq⟩ := ha ℓ hℓ
   exact h M hd hr.large rfl hr.even hq (by simpa only [one_div] using hr.growth)
 
-/-- Theorem 1. The universal action and the testing estimate use the same
+/-- The discrete jump bound. The universal action and the testing estimate use the same
 integral Lyndon model in each enlarged class. -/
 theorem discreteJumps (h : ChartEstimate) : DiscreteJumps.{u} :=
   WordAlgebra.discreteJumps_of_integralLyndon_testing fun d hd =>
@@ -45,7 +45,7 @@ theorem discreteJumps (h : ChartEstimate) : DiscreteJumps.{u} :=
 theorem discreteLimit (h : ChartEstimate) : DiscreteLimit.{u} :=
   discreteLimit_of_discreteJumps h.discreteJumps
 
-/-- Theorem 2. Real times are obtained by the common mesh argument. -/
+/-- The real-time jump bound. Real times are obtained by the common mesh argument. -/
 theorem continuousJumps (h : ChartEstimate) : ContinuousJumps.{u} :=
   continuousJumps_of_discreteJumps h.discreteJumps
 
@@ -77,7 +77,7 @@ section Obstruction
 variable {Y : Type*} [MeasurableSpace Y] {ν : Measure Y} [IsProbabilityMeasure ν]
   {α : ℝ} {U V : Equiv.Perm Y} {a b : Y → ℂ} {E : Set Y}
 
-/-- Proposition 35. The base point map need only be defined on E.
+/-- The lift obstruction. The base point map need only be defined on E.
 The two transformations are arbitrary invertible measure-preserving maps. -/
 theorem liftObstruction (hα : Irrational α)
     (hU : MeasurePreserving U ν ν) (hV : MeasurePreserving V ν ν)
@@ -361,7 +361,7 @@ def PowerLimit : Prop :=
     ∀ {p q : ℝ≥0∞}, Admissible p q → ∀ {F G : Ω → ℂ}, MemLp F p μ → MemLp G q μ →
       ConvergesAE μ (disc U V F G)
 
-/-- Proposition 5. The jump constant may depend on the common exponent. -/
+/-- Powers of the two transformations. The jump constant may depend on the common exponent. -/
 theorem ChartEstimate.powers (h : ChartEstimate) : PowerJumps.{u} ∧ PowerLimit.{u} := by
   constructor
   · exact fun d r hr _ hδ => jumpBound_of_pair_powers h.discreteJumps d r hr hδ
@@ -380,7 +380,7 @@ theorem ChartEstimate.virtuallyNilpotent (h : ChartEstimate) : VirtuallyNilpoten
   exact virtually_nilpotent_discrete_limit h.discreteLimit ρ hρ H hH a b hpq hF hG
 
 /-- Each Fourier mode has the same jump bound. For the square averages the
-conclusion concerns the circle observable from Proposition 35. -/
+conclusion concerns the circle observable from the lift obstruction. -/
 def LiftedModes : Prop :=
   (∀ δ : ℝ, 0 < δ → ∃ C > 0, ∀ (α : ℝ) (k : ℤ), JumpBound circleTripleHaar
     (disc (torusSkewU α) torusSkewV (liftModeA k) (liftModeB k)) C δ) ∧
@@ -399,7 +399,7 @@ open MeasureTheory Set
 open scoped Convolution
 namespace NilpotentActions
 
-/-- Lemma 4. One compactly supported approximation gives the convolution
+/-- The spline approximation. One compactly supported approximation gives the convolution
 identity at every positive real scale. For each adjacent pair of dilations
 the same primitive works for every scale. -/
 theorem splineApproximation (d : ℕ) {η : ℝ} (hη : 0 < η) :
@@ -469,7 +469,7 @@ theorem scheduledBand_of_charts [M.BracketLaws] {L ℓ C : ℕ} {A B E : ℝ}
 
 end GradedModel
 
-/-- Lemma 34 for the list differences used by the summation. The scale
+/-- The incidence estimate for the list differences used by the summation. The scale
 threshold depends on the graded model alone. -/
 theorem ChartEstimate.incidenceBands (h : ChartEstimate) {d : ℕ} (M : GradedModel.{0} d)
     [M.ProductLaws] [M.AxisLaws] [M.BracketLaws] (hd : 2 ≤ d) :

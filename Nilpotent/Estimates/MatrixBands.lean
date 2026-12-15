@@ -171,7 +171,7 @@ theorem rawTestVariation_uniform :
   exact ⟨M.rawTestVariation_of_kernel ha hC hm hA hβ hβ' ((hmul m hq₁).trans hz₁) hker,
     M.swapAxes.rawTestVariation_of_kernel hb hU hn hA hβ hβ' ((hmul n hq₂).trans hz₂) gker⟩
 
-/-- Lemma 17. The group fixes β first. For each pair of factor families
+/-- The group fixes β first. For each pair of factor families
 the exceptional set is then chosen before every test and every grid. -/
 theorem jointMask_lines_uniform :
     ∃ β > (0:ℝ), β ≤ 1/2 ∧ ∀ L : ℕ, ∀ {D A : ℝ}, 0 ≤ D → 0 ≤ A →
@@ -956,7 +956,7 @@ theorem translatedTargets_pullback {L K : ℕ} {a : ℤ} {A c D R : ℝ} {μ : �
     rw [he]
     exact h.overlap k hk j _
 
-/-- Lemma 22 for arbitrary kernels on a translated column grid, using dr/t^b
+/-- The quartic estimate for arbitrary kernels on a translated column grid, using dr/t^b
 and ds/t^b. All constants precede the grid origin and number of levels. -/
 theorem quartic_translated_uniform {A c : ℝ} (hA : 0 ≤ A) (hc : 0 < c) :
     ∃ L₀ : ℝ, 2 ≤ L₀ ∧ ∀ T b D R : ℝ, 0 < b → 0 ≤ D → 0 < R →
@@ -1149,7 +1149,7 @@ theorem translatedGramEstimates {A c : ℝ} (hA : 0 ≤ A) (hc : 0 < c) :
   have hg := M.translatedQuarticInput_pullback hf
   exact hb side K hσ _ _ hg.family hg.ranks hg.energy hg.budget
 
-/-- Lemma 24 on physical rows. The observations use the left endpoints
+/-- The Gram bounds on physical rows. The observations use the left endpoints
 of the translated ancestor columns. Both kernels in a change use the
 same current history. -/
 theorem translatedGram_bounds {A c : ℝ} (hA : 0 ≤ A) (hc : 0 < c) :
@@ -1233,7 +1233,7 @@ theorem translatedPairLayer_eq (side : ProductTileSide) (hL : 2 ≤ L)
   simp only [translatedPairLayer,rowPairLayer,Equiv.symm_apply_apply,M.translatedPhysicalGram_eq]
   rfl
 
-/-- Lemma 26. The two marginals use physical counting measure, and the
+/-- The two marginals use physical counting measure, and the
 distance uses the translated endpoint at each level. -/
 theorem translatedPair_bounds {A c : ℝ} (hA : 0 ≤ A) (hc : 0 < c) :
     ∃ L₀ : ℝ, 2 ≤ L₀ ∧ ∀ {L : ℕ} (hL : 2 ≤ L), L₀ ≤ L →
@@ -1334,7 +1334,7 @@ theorem translatedComparison_eq (hL : 2 ≤ L) (K : ℕ) (a : ℤ)
   simp only [comparisonLayer,mixedTrace,
     translatedCompression,gridPhysicalCompression,he,M.translatedPhysicalGram_eq]
 
-/-- Lemma 27 on a translated grid. The shift at each column acts on the
+/-- The mixed pairing bounds on a translated grid. The shift at each column acts on the
 left in its translated slice. A common right translation preserves each
 of these identifications, including the child identifications. -/
 theorem translatedMixed_bounds {A c : ℝ} (hA : 0 ≤ A) (hc : 0 < c) :
@@ -1418,7 +1418,7 @@ theorem translatedChildSquare_eq (h k : ℕ)
     compressedParent,childObservations,translatedHistory_apply,ht,
     M.historyMass_translate,M.gramLag_translate,testPullback]
 
-/-- Lemma 25. Each full history uses the scale of its own column.
+/-- Each full history uses the scale of its own column.
 Child operators are embedded by the same isometry in the translated basis. -/
 theorem translatedSquare_bounds {A c : ℝ} (hA : 0 ≤ A) (hc : 0 < c) :
     ∃ L₀ : ℝ, 2 ≤ L₀ ∧ ∀ {L : ℕ} (hL : 2 ≤ L), L₀ ≤ L →
