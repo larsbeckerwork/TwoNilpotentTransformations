@@ -21,10 +21,7 @@ Both orbits start at $x$. The action laws and nilpotency relations hold pointwis
 For each $x$, let $a_x$ denote either the path $N\mapsto A_N(x)$ on the positive integers or the path $R\mapsto B_R(x)$ on the positive reals. For $\delta>0$, let $N_\delta(a_x)$ be the supremum of the positive integers $J$ for which there exist times $r_j,R_j$ in the domain of $a_x$ satisfying
 
 ```math
-\begin{aligned}
-0 < r_j < R_j,\quad \lvert a_x(R_j)-a_x(r_j)\rvert &> \delta && (1\le j\le J),\\
-R_j &\le r_{j+1} && (1\le j<J).
-\end{aligned}
+0 < r_1 < R_1 \le r_2 < R_2 \le \cdots \le r_J < R_J, \qquad |a_x(R_j)-a_x(r_j)| > \delta \quad (1 \le j \le J).
 ```
 
 The count is zero if there are no such jumps. If $|F|,|G|\le 1$ almost everywhere, then for every integer $J\ge 1$,
