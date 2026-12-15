@@ -12,8 +12,7 @@ Hölder range. For inputs bounded by one, the probability of at least
 `J` jumps of size greater than `δ` is at most `C log(2 + J) / √J`.
 Only `δ` and the nilpotency class bound enter the constant.
 
-This file gives the independent statements for Palomar. The four proof
-holes here are intentional. The proofs are in `Solution.lean`.
+The four statements have proof placeholders. The proofs are in `Solution.lean`.
 -/
 
 @[expose] public section
