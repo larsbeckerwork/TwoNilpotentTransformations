@@ -1,0 +1,12 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "NilpotentActions.discrete_jump_bound",
+    "NilpotentActions.discrete_convergence",
+    "NilpotentActions.continuous_jump_bound",
+    "NilpotentActions.continuous_convergence"
+  ],
+  "definition_names": [],
+  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"]
+}

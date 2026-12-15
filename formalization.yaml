@@ -1,0 +1,95 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: Pointwise convergence of double ergodic averages for nilpotent actions
+  description: >-
+    For two invertible probability preserving transformations generating a
+    nilpotent group of class at most d, the averages of F(T^n x) G(S^n x)
+    converge almost everywhere for F in L^p and G in L^q with p, q at least
+    one and 1/p + 1/q at most one. The same conclusion holds for two jointly
+    measurable flows whose ranges together generate such a group. When
+    both inputs are bounded by one, the probability of J ordered jumps
+    larger than delta is at most C(d, delta) log(2 + J) / sqrt(J) in
+    either time domain.
+  authors: ["Lars Becker"]
+  responsible_maintainers: ["Lars Becker"]
+  license: Apache-2.0
+
+classification:
+  arxiv: ["math.DS", "math.CA"]
+  msc2020: ["37A30", "42B25"]
+
+sources:
+  - title: Pointwise convergence of double ergodic averages for nilpotent actions
+    type: original-proof
+    relationship: other
+    note: >-
+      The results are first presented in this formalization.
+
+related_formalizations:
+  - id: "https://github.com/roos-j/lean-twocommuting"
+    relationship: independent
+    note: >-
+      An earlier formalization of the discrete commuting case. The present
+      library builds directly on Mathlib.
+
+status:
+  scope: >-
+    The four declarations in Solution.lean give the discrete and continuous
+    jump bounds and almost everywhere limits. The library also proves the
+    fixed and varying testing estimates, specializations to virtually
+    nilpotent actions and the examples on polynomial lifts. The results
+    concern two linear orbits. The general polynomial conjecture lies
+    outside the scope of this development.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+
+automation:
+  methods:
+    - method: agent
+      framework: OpenAI Codex
+      models: ["GPT-6"]
+      tool_setup: >-
+        Codex wrote the Lean statements and proofs, revised proofs using
+        Lean diagnostics, and prepared the repository and documentation.
+  notes: >-
+    Lars Becker directed the project.
+    AI assistance was substantial throughout the development.
+
+fidelity:
+  divergences: >-
+    None known relative to the statements in the README. The action laws
+    are pointwise equalities of permutations and the inputs may be specified
+    almost everywhere.
+
+review:
+  status: agent-reviewed
+  notes: >-
+    Lean checks the proof terms. The Lean statements were compared with the
+    informal statements in the README using AI assistance only. No human
+    review is claimed. Challenge.lean contains four deliberate statement
+    placeholders excluded from the proof counts.
+
+alignment:
+  namespace: NilpotentActions
+  statements:
+    - source: "README, discrete jump bound"
+      lean: NilpotentActions.discrete_jump_bound
+      module: Solution
+      status: proved
+    - source: "README, discrete convergence"
+      lean: NilpotentActions.discrete_convergence
+      module: Solution
+      status: proved
+    - source: "README, continuous jump bound"
+      lean: NilpotentActions.continuous_jump_bound
+      module: Solution
+      status: proved
+    - source: "README, continuous convergence"
+      lean: NilpotentActions.continuous_convergence
+      module: Solution
+      status: proved
+
+acknowledgements: "Lean and Mathlib contributors"
